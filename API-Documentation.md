@@ -1,7 +1,7 @@
 
 # API Documentation
 
-For all below endpoints, the response codes listed are indicative of success. Every endpoint will 404 if the resource is not found, otherwise 401 if it requires authentication but none was given. 
+For all below endpoints, the response codes listed are indicative of success. Every endpoint will 404 if the resource is not found, otherwise 401 if it requires authentication but none was given, or 400 for a badly formed request. 
 
 Author, Follow, Post, Like, Comment can be found in the [Models section](#models).
 
