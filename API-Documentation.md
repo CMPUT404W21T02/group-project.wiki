@@ -3,7 +3,7 @@
 
 For all below endpoints, the response codes listed are indicative of success. Every endpoint will 404 if the resource is not found, otherwise 401 if it requires authentication but none was given. 
 
-Author, Follow, Post, Like, Comment can be found in the [Models section](#model).
+Author, Follow, Post, Like, Comment can be found in the [Models section](#models).
 
 Authentication details will be added after project part 2 starts, when we start meeting with other teams.
 
@@ -319,5 +319,24 @@ Common objects returned in responses are listed here. To clarify what a field is
          "github":"http://github.com/laracroft"
      },
      "object":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+}
+```
+
+### Comment
+```javascript
+{
+    "type":"comment",
+    "author":{
+        "type":"author",
+        "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
+        "url":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
+        "host":"http://127.0.0.1:5454/",
+        "displayName":"Greg Johnson",
+        "github": "http://github.com/gjohnson"
+    }
+    "comment":"Sick Olde English",
+    "contentType":"text/markdown",
+    "published":"2015-03-09T13:07:04+00:00",
+    "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/de305d54-75b4-431b-adb2-eb6b9e546013/comments/f6255bb01c648fe967714d52a89e8e9c",
 }
 ```
