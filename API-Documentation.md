@@ -1,1 +1,321 @@
-WIP
+
+# API Documentation
+
+For all below endpoints, the response codes listed are indicative of success. Every endpoint will 404 if the resource is not found, otherwise 401 if it requires authentication but none was given. 
+
+Authentication details will be added after project part 2 starts, when we start meeting with other teams.
+
+## Author
+
+**URL: ://api/author/{AUTHOR_ID}/**
+
+
+
+*   **GET** Author object representing AUTHOR
+    *   Request: No body
+    *   Response: 200 OK, an Author
+
+*   **POST** modify details of AUTHOR
+    *   Request: **displayName**, **github** 
+    *   ```javascript
+        {
+            "displayName": "John Doe",
+            "github": "https://github.com/johndoe" 
+        }   
+        ```
+    *   Response: 200 OK, no body.
+
+    Explanation for fields NOT sent in request:
+
+
+    **type**, **id**, **host**, **url** are all constant once created.
+
+
+## Followers
+
+**URL: ://api/author/{AUTHOR_ID}/followers**
+
+
+
+*   **GET** a list of followers for AUTHOR
+    *   Request: No body
+    *   Response: 200 OK, List of Authors
+
+**URL: ://api/author/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}**
+
+
+
+*   **GET** check if FOREIGN_AUTHOR is following AUTHOR
+    *   Request: No body
+    *   Response: 200 OK, Author
+*   **PUT** add FOREIGN_AUTHOR as a follower of AUTHOR
+    *   Request: the foreign Author.
+    *   Response: 201 Created, Follow.
+*   **DELETE** FOREIGN_AUTHOR from being a follower of AUTHOR
+    *   Request: No body
+    *   Response: 204 No Content, no body.
+
+## Post
+
+**URL: ://api/author/{AUTHOR_ID}/posts/{POST_ID}**
+
+
+
+*   **GET** return the POST
+    *   Request: No body
+    *   Response: 200 OK, Post
+*   **POST** update the POST
+    *   Request: **title, description, contentType, content, categories, visibility, unlisted**
+    *   ```javascript
+        {
+            "title": "I am a Post",
+            "description": "I am an example",
+            "contentType": "text/plain",
+            "content": "Hello, I am an example post",
+            "categories": ["Post", "Example"],
+            "visibility": "Public",
+            "unlisted": false
+        }   
+        ```
+    *   Response: 200 OK, no body.
+
+	#### Explanation for fields NOT sent in request:
+
+    **type** is hardcoded in the backend.
+
+    **author** is not needed, ID is in the url, and this will be a foreign key of the POST.
+
+    **source**, **origin** cannot change. 
+
+    **count** the number of comments in the post is something the server will send us.
+
+    **size** (page size) is something that should be sent as a url parameter
+
+    **comments** page/list is not something the post author can change
+
+    **published** timestamp is constant after post created 
+
+
+
+*   **DELETE** delete the POST
+    *   Request: No body
+    *   Response: 204 No Content, no body.
+*   **PUT** create a POST (with the POST_ID given in the URL).
+    *   Request: **title, description, contentType, content, categories, visibility, unlisted**
+    * ```javascript
+        {
+            "title": "I am a Post",
+            "description": "I am an example",
+            "contentType": "text/plain",
+            "content": "Hello, I am an example post",
+            "categories": ["Post", "Example"],
+            "visibility": "Public",
+            "unlisted": false
+        }   
+        ```
+    *   Response: 201 Created, Post.
+
+	#### Explanation for fields NOT sent in request:
+    
+	Exact same explanations as above POST for **type, author, source, origin, count, size, comments**.
+
+    **id** is sent, but in the URL rather than the request body.
+
+    **published** will be generated on server side upon creation
+
+    **URL ://api/author/{AUTHOR_ID}/posts/**
+
+
+
+*   **GET** list of recent posts by AUTHOR
+    *   Request: No body
+    *   Response: 200 OK, list of Posts
+*   **POST** a new post but generate a post_id
+    *   Request: **title**, **description**, **contentType**, **content**, **categories**, **visibility**, **unlisted**
+    *   ```javascript
+        {
+            "title": "I am a Post",
+            "description": "I am an example",
+            "contentType": "text/plain",
+            "content": "Hello, I am an example post",
+            "categories": ["Post", "Example"],
+            "visibility": "Public",
+            "unlisted": false
+        }   
+        ```
+    *   Response: 201 Created, Post.
+
+	#### Explanation for fields NOT sent in request:
+
+	Exact same explanations as above PUT for **type, author, source, origin, count, size, comments, published**.
+
+	**id** is generated server side.
+
+	
+
+## Comments
+
+**URL: ://api/author/{AUTHOR_ID}/posts/{POST_ID}/comments**
+
+
+
+*   **GET** comments for POST (the POST was made by AUTHOR)
+    *   Request: No body
+    *   Response: 200 OK, list of Comments
+*   **POST** a new comment to POST
+    *   Request: author (Author object), comment, contentType
+    *   ```javascript
+        {
+            "author": {     
+                "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                "host":"http://127.0.0.1:5454/",
+                "displayName":"Lara Croft", 
+                "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+                "github": "http://github.com/laracroft"
+            },
+            "comment": "I am a comment",
+            "contentType": "text/plain",
+        }   
+        ```
+    *   Response: 201 CREATED, Comment.
+
+	#### Explanation for fields NOT sent in request:
+
+	**type** is hardcoded in the backend.
+
+	**published** will be generated on server side upon creation
+
+	**id** is generated server side.
+
+	
+
+## Likes
+
+**URL: ://api/author/{AUTHOR_ID}/post/{POST_ID}/**
+
+
+
+*   **GET** list of likes for a POST (the POST was made by AUTHOR)
+    *   Request: No body
+    *   Response: 200 OK, list of Likes
+
+**URL: ://api/author/{AUTHOR_ID}/post/{POST_ID}/comments/{COMMENT_ID}/likes**
+
+
+
+*   **GET** list of likes for COMMENT (the POST was made by AUTHOR)
+    *   Request: No body
+    *   Response: 200 OK, list of Likes
+
+## Liked
+
+**URL: ://api/author/{AUTHOR_ID}/liked**
+
+
+
+*   **GET** list of things that AUTHOR liked.
+    *   Request: No body
+    *   Response: 200 OK, list of Likes
+
+## Inbox
+
+**URL: ://api/author/{AUTHOR_ID}/inbox**
+
+
+
+*   **GET** list of Posts, Follow, Likes from inbox of AUTHOR
+    *   Request: No body
+    *   Response: 200 OK, list of Posts, Follow, Likes
+*   **POST** send a Post/Follow/Like to the inbox of AUTHOR 
+    *   Request: Post/Follow/Like
+    *   Response: 200 OK, no body.
+*   **DELETE** clear inbox of AUTHOR
+    *   Request: No body
+    *   Response: 204 No Content, no body.
+
+
+## Models
+Common objects returned in responses are listed here. To clarify what a field is used for, refer to the [original project requirements.](https://github.com/CMPUT404W21T02/CMPUT404-project-socialdistribution/blob/master/project.org) 
+
+### Author
+```javascript
+{
+    "type":"author",      
+    "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+    "host":"http://127.0.0.1:5454/",
+    "displayName":"Lara Croft", 
+    "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+    "github": "http://github.com/laracroft"
+}
+```
+
+### Follow
+```javascript
+{
+    "type": "follow",      
+    "summary":"Greg wants to follow Lara",
+    "actor":{
+        "type":"author",
+        "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
+        "url":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
+        "host":"http://127.0.0.1:5454/",
+        "displayName":"Greg Johnson",
+        "github": "http://github.com/gjohnson"
+    },
+    "object":{
+        "type":"author",
+        "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+        "host":"http://127.0.0.1:5454/",
+        "displayName":"Lara Croft",
+        "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+        "github": "http://github.com/laracroft"
+    }
+}
+```
+
+### Post
+```javascript
+{
+    "type":"post",
+    "title":"A post title about a post about web dev",
+    "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+    "source":"http://lastplaceigotthisfrom.com/posts/yyyyy",
+    "origin":"http://whereitcamefrom.com/posts/zzzzz",
+    "description":"This post discusses stuff -- brief",
+    "contentType":"text/plain",
+    "content":"testContent",
+    "author":{
+        "type":"author",
+    	"id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+    	"host":"http://127.0.0.1:5454/",
+    	"displayName":"Lara Croft",
+    	"url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+    	"github": "http://github.com/laracroft"
+    },
+    "categories":["web","tutorial"],
+    "count": 1023,
+    "size": 50, 
+    "comments":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/de305d54-75b4-431b-adb2-eb6b9e546013/comments"
+    "published":"2015-03-09T13:07:04+00:00",
+    "visibility":"PUBLIC",
+    "unlisted":false
+}
+```
+
+### Like
+```javascript
+{
+     "@context": "https://www.w3.org/ns/activitystreams",
+     "summary": "Lara Croft Likes your post",         
+     "type": "Like",
+     "author":{
+         "type":"author",
+         "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+         "host":"http://127.0.0.1:5454/",
+         "displayName":"Lara Croft",
+         "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+         "github":"http://github.com/laracroft"
+     },
+     "object":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+}
+```
