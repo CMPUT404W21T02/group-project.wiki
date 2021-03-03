@@ -3,7 +3,7 @@
 
 For all below endpoints, the response codes listed are indicative of success. Every endpoint will 404 if the resource is not found, otherwise 401 if it requires authentication but none was given, or 400 for a badly formed request. 
 
-Author, Follow, Post, Like, Comment can be found in the [Models section](#models).
+JSON for Author, Follow, Post, Like, Comment objects referred to in the documentation can be found in the [Models section](#models).
 
 Authentication details will be added after project part 2 starts, when we start meeting with other teams.
 
