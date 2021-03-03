@@ -280,7 +280,7 @@ Common objects returned in responses are listed here. To clarify what a field is
 {
     "type":"post",
     "title":"A post title about a post about web dev",
-    "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+    "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e",
     "source":"http://lastplaceigotthisfrom.com/posts/yyyyy",
     "origin":"http://whereitcamefrom.com/posts/zzzzz",
     "description":"This post discusses stuff -- brief",
