@@ -333,7 +333,7 @@ Common objects returned in responses are listed here. To clarify what a field is
         "host":"http://127.0.0.1:5454/",
         "displayName":"Greg Johnson",
         "github": "http://github.com/gjohnson"
-    }
+    },
     "comment":"Sick Olde English",
     "contentType":"text/markdown",
     "published":"2015-03-09T13:07:04+00:00",
