@@ -1,4 +1,5 @@
 
+
 # API Documentation
 
 For all below endpoints, the response codes listed are indicative of success. Every endpoint will 404 if the resource is not found, otherwise 401 if it requires authentication but none was given, or 400 for a badly formed request. 
@@ -35,7 +36,7 @@ Authentication details will be added after project part 2 starts, when we start 
 
 ## Followers
 
-**URL: ://api/author/{AUTHOR_ID}/followers**
+**URL: ://api/author/{AUTHOR_ID}/followers/**
 
 
 
@@ -43,7 +44,7 @@ Authentication details will be added after project part 2 starts, when we start 
     *   Request: No body
     *   Response: 200 OK, List of Authors
 
-**URL: ://api/author/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}**
+**URL: ://api/author/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}/**
 
 
 
@@ -51,7 +52,7 @@ Authentication details will be added after project part 2 starts, when we start 
     *   Request: No body
     *   Response: 200 OK, Author
 *   **PUT** add FOREIGN_AUTHOR as a follower of AUTHOR
-    *   Request: the foreign Author.
+    *   Request: a Follow object.
     *   Response: 201 Created, Follow.
 *   **DELETE** FOREIGN_AUTHOR from being a follower of AUTHOR
     *   Request: No body
@@ -59,7 +60,7 @@ Authentication details will be added after project part 2 starts, when we start 
 
 ## Post
 
-**URL: ://api/author/{AUTHOR_ID}/posts/{POST_ID}**
+**URL: ://api/author/{AUTHOR_ID}/posts/{POST_ID}/**
 
 
 
@@ -157,7 +158,7 @@ Authentication details will be added after project part 2 starts, when we start 
 
 ## Comments
 
-**URL: ://api/author/{AUTHOR_ID}/posts/{POST_ID}/comments**
+**URL: ://api/author/{AUTHOR_ID}/posts/{POST_ID}/comments/**
 
 
 
@@ -165,7 +166,7 @@ Authentication details will be added after project part 2 starts, when we start 
     *   Request: No body
     *   Response: 200 OK, list of Comments
 *   **POST** a new comment to POST
-    *   Request: author (Author object), comment, contentType
+    *   Request: author (Author object), comment
     *   ```javascript
         {
             "author": {     
@@ -175,8 +176,7 @@ Authentication details will be added after project part 2 starts, when we start 
                 "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
                 "github": "http://github.com/laracroft"
             },
-            "comment": "I am a comment",
-            "contentType": "text/plain",
+            "comment": "I am a comment"
         }   
         ```
     *   Response: 201 CREATED, Comment.
@@ -201,7 +201,7 @@ Authentication details will be added after project part 2 starts, when we start 
     *   Request: No body
     *   Response: 200 OK, list of Likes
 
-**URL: ://api/author/{AUTHOR_ID}/post/{POST_ID}/comments/{COMMENT_ID}/likes**
+**URL: ://api/author/{AUTHOR_ID}/post/{POST_ID}/comments/{COMMENT_ID}/likes/**
 
 
 
@@ -211,7 +211,7 @@ Authentication details will be added after project part 2 starts, when we start 
 
 ## Liked
 
-**URL: ://api/author/{AUTHOR_ID}/liked**
+**URL: ://api/author/{AUTHOR_ID}/liked/**
 
 
 
@@ -221,7 +221,7 @@ Authentication details will be added after project part 2 starts, when we start 
 
 ## Inbox
 
-**URL: ://api/author/{AUTHOR_ID}/inbox**
+**URL: ://api/author/{AUTHOR_ID}/inbox/**
 
 
 
@@ -235,6 +235,65 @@ Authentication details will be added after project part 2 starts, when we start 
     *   Request: No body
     *   Response: 204 No Content, no body.
 
+
+## Custom endpoints
+We have created custom endpoints for other groups and our frontends to use.
+
+### Author for User
+**URL: ://api/auth-user/{USERNAME}/**
+*   **GET** Author associated to the user with USERNAME
+	* Request: No body
+	* Response: 200 OK, Author
+
+
+### Author list
+**URL: ://api/authors/**
+*   **GET** all existing authors
+	* Request: No body
+	* Response: 200 OK, list of Authors
+
+
+### Nodes
+**URL: ://api/nodes/**
+*   **GET** get all connected nodes (refer to [Connection](#connection))
+	* Request: No body
+	* Response: 200 OK, list of Nodes
+
+
+### Public posts
+**URL: ://api/public-posts/**
+*   **GET** get all post marked as public
+	* Request: No body
+	* Response: 200 OK, list of Posts
+
+
+### Friends list
+**URL: ://api/author/{AUTHOR_ID}/friends/**
+*   **GET** get friends of AUTHOR
+	* Request: No body
+	* Response: 200 OK, list of Authors
+
+
+### Following List
+**URL: ://api/author/{AUTHOR_ID}/following/**
+
+*   **GET** a list of authors that AUTHOR is following
+    *   Request: No body
+    *   Response: 200 OK, List of Authors
+
+
+### Following
+**URL: ://api/author/{AUTHOR_ID}/following/{FOREIGN_AUTHOR_ID}/**
+
+*   **GET** check if AUTHOR is following FOREIGN_AUTHOR
+    *   Request: No body
+    *   Response: 200 OK, Follow
+*   **PUT** add Author as following FOREIGN_AUTHOR
+    *   Request: the author
+    *   Response: 201 Created.
+*   **DELETE** AUTHOR from following FOREIGN_AUTHOR
+    *   Request: No body
+    *   Response: 204 No Content, no body.
 
 ## Models
 Common objects returned in responses are listed here. To clarify what a field is used for, refer to the [original project requirements.](https://github.com/CMPUT404W21T02/CMPUT404-project-socialdistribution/blob/master/project.org) 
@@ -255,7 +314,6 @@ Common objects returned in responses are listed here. To clarify what a field is
 ```javascript
 {
     "type": "follow",      
-    "summary":"Greg wants to follow Lara",
     "actor":{
         "type":"author",
         "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
@@ -306,9 +364,7 @@ Common objects returned in responses are listed here. To clarify what a field is
 
 ### Like
 ```javascript
-{
-     "@context": "https://www.w3.org/ns/activitystreams",
-     "summary": "Lara Croft Likes your post",         
+{        
      "type": "Like",
      "author":{
          "type":"author",
@@ -335,8 +391,20 @@ Common objects returned in responses are listed here. To clarify what a field is
         "github": "http://github.com/gjohnson"
     },
     "comment":"Sick Olde English",
-    "contentType":"text/markdown",
     "published":"2015-03-09T13:07:04+00:00",
     "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/de305d54-75b4-431b-adb2-eb6b9e546013/comments/f6255bb01c648fe967714d52a89e8e9c",
+}
+```
+## Connection
+In order to connect to our servers and authenticate with our endpoints, we require that a User is created in our database, and those credentials are used to authenticate each request to our endpoints. 
+
+Similarly, for us to properly connect and authenticate with other servers, we require that a User is created in the other server and that those credentials are inserted into our database via a Node in the admin dashboard, which tell us the host and credentials to authenticate with when performing requests.
+
+Here is an example of a Node for connection to another server
+```javascript
+{
+    "host":"https://example_heroku_server.com/",
+    "username":"username",
+    "password":"password"
 }
 ```
