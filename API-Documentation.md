@@ -10,8 +10,7 @@ Authentication details will be added after project part 2 starts, when we start 
 
 ## Author
 
-**URL: ://api/author/{AUTHOR_ID}/**
-
+**URL: ://api/author/{AUTHOR_ID}/** 
 
 
 *   **GET** Author object representing AUTHOR
@@ -45,7 +44,7 @@ Authentication details will be added after project part 2 starts, when we start 
     *   Response: 200 OK, List of Authors
 
 **URL: ://api/author/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}/**
-
+* Requires basic authentication with credentials of a user from our database
 
 
 *   **GET** check if FOREIGN_AUTHOR is following AUTHOR
@@ -61,7 +60,6 @@ Authentication details will be added after project part 2 starts, when we start 
 ## Post
 
 **URL: ://api/author/{AUTHOR_ID}/posts/{POST_ID}/**
-
 
 
 *   **GET** return the POST
@@ -127,7 +125,7 @@ Authentication details will be added after project part 2 starts, when we start 
     **published** will be generated on server side upon creation
 
     **URL ://api/author/{AUTHOR_ID}/posts/**
-
+* Requires basic authentication with credentials of a user from our database
 
 
 *   **GET** list of recent posts by AUTHOR
@@ -159,7 +157,7 @@ Authentication details will be added after project part 2 starts, when we start 
 ## Comments
 
 **URL: ://api/author/{AUTHOR_ID}/posts/{POST_ID}/comments/**
-
+* Requires basic authentication with credentials of a user from our database
 
 
 *   **GET** comments for POST (the POST was made by AUTHOR)
@@ -222,7 +220,7 @@ Authentication details will be added after project part 2 starts, when we start 
 ## Inbox
 
 **URL: ://api/author/{AUTHOR_ID}/inbox/**
-
+* Requires basic authentication with credentials of a user from our database
 
 
 *   **GET** list of Posts, Follow, Likes from inbox of AUTHOR
@@ -284,6 +282,7 @@ We have created custom endpoints for other groups and our frontends to use.
 
 ### Following
 **URL: ://api/author/{AUTHOR_ID}/following/{FOREIGN_AUTHOR_ID}/**
+* Requires basic authentication with credentials of a user from our database
 
 *   **GET** check if AUTHOR is following FOREIGN_AUTHOR
     *   Request: No body
