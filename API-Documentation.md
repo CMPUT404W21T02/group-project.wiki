@@ -74,7 +74,7 @@ Authentication details will be added after project part 2 starts, when we start 
             "contentType": "text/plain",
             "content": "Hello, I am an example post",
             "categories": ["Post", "Example"],
-            "visibility": "Public",
+            "visibility": "PUBLIC",
             "unlisted": false
         }   
         ```
@@ -110,7 +110,7 @@ Authentication details will be added after project part 2 starts, when we start 
             "contentType": "text/plain",
             "content": "Hello, I am an example post",
             "categories": ["Post", "Example"],
-            "visibility": "Public",
+            "visibility": "PUBLIC",
             "unlisted": false
         }   
         ```
@@ -140,7 +140,7 @@ Authentication details will be added after project part 2 starts, when we start 
             "contentType": "text/plain",
             "content": "Hello, I am an example post",
             "categories": ["Post", "Example"],
-            "visibility": "Public",
+            "visibility": "PUBLIC",
             "unlisted": false
         }   
         ```
