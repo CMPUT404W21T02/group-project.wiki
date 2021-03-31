@@ -6,7 +6,7 @@ For all below endpoints, the response codes listed are indicative of success. Ev
 
 JSON for Author, Follow, Post, Like, Comment objects referred to in the documentation can be found in the [Models section](#models).
 
-Authentication details will be added after project part 2 starts, when we start meeting with other teams.
+Authentication details to connect with other nodes can be found in the [Connection section](#connection).
 
 ## Author
 
