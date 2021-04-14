@@ -8,6 +8,20 @@ JSON for Author, Follow, Post, Like, Comment objects referred to in the document
 
 Authentication details to connect with other nodes can be found in the [Connection section](#connection).
 
+## Connection
+In order to connect to our servers and authenticate with our endpoints, we require that a User is created in our database, and those credentials are used to authenticate each request to our endpoints. 
+
+Similarly, for us to properly connect and authenticate with other servers, we require that a User is created in the other server and that those credentials are inserted into our database via a Node in the admin dashboard, which tell us the host and credentials to authenticate with when performing requests.
+
+Here is an example of a Node for connection to another server
+```javascript
+{
+    "host":"https://example_heroku_server.com/",
+    "username":"username",
+    "password":"password"
+}
+```
+
 ## Author
 
 **URL: ://api/author/{AUTHOR_ID}/** 
@@ -392,18 +406,5 @@ Common objects returned in responses are listed here. To clarify what a field is
     "comment":"Sick Olde English",
     "published":"2015-03-09T13:07:04+00:00",
     "id":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/de305d54-75b4-431b-adb2-eb6b9e546013/comments/f6255bb01c648fe967714d52a89e8e9c",
-}
-```
-## Connection
-In order to connect to our servers and authenticate with our endpoints, we require that a User is created in our database, and those credentials are used to authenticate each request to our endpoints. 
-
-Similarly, for us to properly connect and authenticate with other servers, we require that a User is created in the other server and that those credentials are inserted into our database via a Node in the admin dashboard, which tell us the host and credentials to authenticate with when performing requests.
-
-Here is an example of a Node for connection to another server
-```javascript
-{
-    "host":"https://example_heroku_server.com/",
-    "username":"username",
-    "password":"password"
 }
 ```
