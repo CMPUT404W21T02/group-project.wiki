@@ -179,8 +179,12 @@ To disable a server from accessing your endpoints, simply delete the User object
 
 
 *   **GET** comments for POST (the POST was made by AUTHOR)
+    *   Comments are paginated. The following query parameters can be added to query comments
+        *   page: page number for comments. default is 1
+        *   size: number of comments on each page. default is 5
     *   Request: No body
-    *   Response: 200 OK, list of Comments
+    *   Response: 200 OK, count of total comments and list of Comments
+        * 204 NO CONTENT if no comments exist on the page
 *   **POST** a new comment to POST
     *   Request: author (Author object), comment
     *   ```javascript
