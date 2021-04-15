@@ -9,7 +9,7 @@ JSON for Author, Follow, Post, Like, Comment objects referred to in the document
 Authentication details to connect with other nodes can be found in the [Connection section](#connection).
 
 ## Connection
-In order to connect to our servers and use our endpoints, we require Basic Auth to be sent along with requests to our cross-server endpoints (following, liking posts/commets, etc). This helps limit connections to only servers that we are okay with.
+In order to connect to our servers and use our endpoints, we require Basic Auth to be sent along with requests to our cross-server endpoints (following, commenting, etc). This helps limit connections to only servers that we are okay with.
  
 This requires that a User is created in our database, and those credentials are used to authenticate each request to our endpoints. 
 
