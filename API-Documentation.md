@@ -78,7 +78,7 @@ To disable a server from accessing your endpoints, simply delete the User object
 ## Post
 
 **URL: ://api/author/{AUTHOR_ID}/posts/{POST_ID}/**
-
+* Requires basic authentication with credentials of a user from our database
 
 *   **GET** return the POST
     *   Request: No body
