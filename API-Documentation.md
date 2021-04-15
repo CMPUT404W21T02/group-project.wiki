@@ -9,7 +9,9 @@ JSON for Author, Follow, Post, Like, Comment objects referred to in the document
 Authentication details to connect with other nodes can be found in the [Connection section](#connection).
 
 ## Connection
-In order to connect to our servers and authenticate with our endpoints, we require that a User is created in our database, and those credentials are used to authenticate each request to our endpoints. 
+In order to connect to our servers and use our endpoints, we require Basic Auth to be sent along with requests to our cross-server endpoints (following, liking posts/commets, etc). This helps limit connections to only servers that we are okay with.
+ 
+This requires that a User is created in our database, and those credentials are used to authenticate each request to our endpoints. 
 
 Similarly, for us to properly connect and authenticate with other servers, we require that a User is created in the other server and that those credentials are inserted into our database via a Node in the admin dashboard, which tell us the host and credentials to authenticate with when performing requests.
 
@@ -22,7 +24,7 @@ Here is an example of a Node for connection to another server
 }
 ```
 
-To delete/prevent a server from accessing your endpoints, simply ensure there is User object created for them.
+To disable a server from accessing your endpoints, simply delete the User object/credentials previously created for them.
 
 ## Author
 
