@@ -22,6 +22,8 @@ Here is an example of a Node for connection to another server
 }
 ```
 
+To delete/prevent a server from accessing your endpoints, simply ensure there is User object created for them.
+
 ## Author
 
 **URL: ://api/author/{AUTHOR_ID}/** 
